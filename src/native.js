@@ -1,0 +1,4 @@
+import { Filesystem } from '@capacitor/filesystem';
+import { LocalNotifications } from '@capacitor/local-notifications';
+import { Share } from '@capacitor/share';
+window.NP = { Filesystem, LocalNotifications, Share };
