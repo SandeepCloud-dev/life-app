@@ -1,1 +1,14 @@
-{ "appId": "com.lifehub.app", "appName": "Life Hub", "webDir": "www", "server": { "androidScheme": "https" } }
+{
+  "appId": "com.lifehub.app",
+  "appName": "Life Hub",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  },
+  "plugins": {
+    "LocalNotifications": {
+      "smallIcon": "ic_stat_lifehub",
+      "iconColor": "#5B6CFF"
+    }
+  }
+}
