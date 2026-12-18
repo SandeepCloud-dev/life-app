@@ -71,18 +71,20 @@ public class BarsPlugin extends Plugin {
 
     @PluginMethod
     public void syncWidgets(final PluginCall call) {
-        Context ctx = getContext();
-        ctx.getSharedPreferences("lifehub_prefs", Context.MODE_PRIVATE).edit()
-            .putString("rTitle", call.getString("rTitle", "No book"))
-            .putString("rSub", call.getString("rSub", "Tap to start"))
-            .putInt("rPct", call.getInt("rPct", 0))
-            .putInt("tCount", call.getInt("tCount", 0))
-            .putString("t1", call.getString("t1", ""))
-            .putString("t2", call.getString("t2", ""))
-            .putString("t3", call.getString("t3", ""))
-            .apply();
-        ReadingWidgetProvider.updateAll(ctx);
-        TodoWidgetProvider.updateAll(ctx);
+        try {
+            Context ctx = getContext();
+            ctx.getSharedPreferences("lifehub_prefs", Context.MODE_PRIVATE).edit()
+                .putString("rTitle", call.getString("rTitle", "No book"))
+                .putString("rSub", call.getString("rSub", "Tap to start"))
+                .putInt("rPct", call.getInt("rPct", 0))
+                .putInt("tCount", call.getInt("tCount", 0))
+                .putString("t1", call.getString("t1", ""))
+                .putString("t2", call.getString("t2", ""))
+                .putString("t3", call.getString("t3", ""))
+                .apply();
+            ReadingWidgetProvider.updateAll(ctx);
+            TodoWidgetProvider.updateAll(ctx);
+        } catch (Exception e) { }
         call.resolve();
     }
 }
@@ -202,24 +204,24 @@ public class MainActivity extends BridgeActivity {
     public void onCreate(Bundle savedInstanceState) {
         registerPlugin(BarsPlugin.class);
         super.onCreate(savedInstanceState);
-        if (getSupportActionBar() != null) getSupportActionBar().hide();
-        SharedPreferences prefs = getSharedPreferences("lifehub_prefs", Context.MODE_PRIVATE);
-        boolean sysDark = (getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES;
-        boolean dark = prefs.contains("dark") ? prefs.getBoolean("dark", false) : sysDark;
-        int bg = dark ? Color.BLACK : Color.WHITE;
-        getWindow().setBackgroundDrawable(new ColorDrawable(bg));
-        getWindow().setStatusBarColor(bg);
-        getWindow().setNavigationBarColor(bg);
-        WindowInsetsControllerCompat w = WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView());
-        if (w != null) {
-            w.setAppearanceLightStatusBars(!dark);
-            w.setAppearanceLightNavigationBars(!dark);
-        }
-        registerPlugin(BarsPlugin.class);
-        super.onCreate(savedInstanceState);
-        if (getBridge() != null && getBridge().getWebView() != null) {
-            getBridge().getWebView().setBackgroundColor(bg);
-        }
+        try {
+            if (getSupportActionBar() != null) getSupportActionBar().hide();
+            SharedPreferences prefs = getSharedPreferences("lifehub_prefs", Context.MODE_PRIVATE);
+            boolean sysDark = (getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES;
+            boolean dark = prefs.contains("dark") ? prefs.getBoolean("dark", false) : sysDark;
+            int bg = dark ? Color.BLACK : Color.WHITE;
+            getWindow().setBackgroundDrawable(new ColorDrawable(bg));
+            getWindow().setStatusBarColor(bg);
+            getWindow().setNavigationBarColor(bg);
+            WindowInsetsControllerCompat w = WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView());
+            if (w != null) {
+                w.setAppearanceLightStatusBars(!dark);
+                w.setAppearanceLightNavigationBars(!dark);
+            }
+            if (getBridge() != null && getBridge().getWebView() != null) {
+                getBridge().getWebView().setBackgroundColor(bg);
+            }
+        } catch (Exception e) { }
     }
 }
 ''')
