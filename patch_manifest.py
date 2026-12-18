@@ -200,6 +200,9 @@ import com.getcapacitor.BridgeActivity;
 public class MainActivity extends BridgeActivity {
     @Override
     public void onCreate(Bundle savedInstanceState) {
+        registerPlugin(BarsPlugin.class);
+        super.onCreate(savedInstanceState);
+        if (getSupportActionBar() != null) getSupportActionBar().hide();
         SharedPreferences prefs = getSharedPreferences("lifehub_prefs", Context.MODE_PRIVATE);
         boolean sysDark = (getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES;
         boolean dark = prefs.contains("dark") ? prefs.getBoolean("dark", false) : sysDark;
