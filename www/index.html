@@ -28,7 +28,8 @@ h2{font-size:15px;font-weight:700;margin:16px 0 8px}
 select,input,textarea{width:100%;padding:11px 13px;border-radius:15px;border:1px solid var(--ibd);background:var(--inp);outline:none}select:focus,input:focus,textarea:focus{border-color:var(--ac);box-shadow:0 0 0 3px rgba(91,108,255,.2)}input[type=checkbox]{width:22px;height:22px;flex:none;accent-color:#6a5cff}
 .ic{display:block;flex:none}.rp{display:grid;place-items:center;font-weight:700;line-height:1}
 .top{display:flex;align-items:center;gap:12px;margin-bottom:14px}.top h1{flex:1;margin:0;font-size:24px;font-weight:700;letter-spacing:-.02em}
-.ib{width:44px;height:44px;border-radius:16px;border:1px solid var(--bd);background:var(--ch);display:grid;place-items:center;cursor:pointer;box-shadow:inset 0 1px 1px var(--hi),0 6px 14px var(--gs)}
+.ib{width:44px;height:44px;border-radius:16px;border:1px solid var(--bd);background:var(--ch);display:grid;place-items:center;cursor:pointer;box-shadow:inset 0 1px 1px var(--hi),0 6px 14px var(--gs);position:relative}
+.ib.on{background:var(--grad);color:#fff;border-color:transparent}.ib-bdg{position:absolute;top:-5px;right:-5px;min-width:19px;height:19px;padding:0 5px;border-radius:99px;background:var(--grad);color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center;box-shadow:0 3px 8px var(--gs)}
 .av{width:46px;height:46px;border-radius:50%;background:var(--grad);color:#fff;display:grid;place-items:center;font-weight:700;font-size:18px;flex:none}
 .mu{color:var(--mu);font-size:13px}.cap{text-align:center;margin-top:4px;font-size:11px}
 .fl{display:block;font-size:12px;color:var(--mu);margin:10px 0 4px;font-weight:500}
@@ -119,12 +120,46 @@ select,input,textarea{width:100%;padding:11px 13px;border-radius:15px;border:1px
 .citem{padding:8px;border-radius:18px;cursor:pointer;display:flex;flex-direction:column;gap:7px;min-width:0}
 .citem .cv{width:100%;height:auto;aspect-ratio:2/3;border-radius:12px}
 .citem b{font-size:12px;line-height:1.25;text-align:center;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word}
-.qhd{display:flex;align-items:center;justify-content:space-between;margin:16px 0 8px}.qhd h2{margin:0}.qlnk{font-size:13px;font-weight:600;color:var(--ac);cursor:pointer}
-.qrow{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 10px;-webkit-overflow-scrolling:touch;scrollbar-width:none}.qrow::-webkit-scrollbar{display:none}
-.qcard{flex:none;width:104px;padding:8px;border-radius:18px;cursor:pointer;display:flex;flex-direction:column;gap:6px}.qcard .cv{width:100%;height:auto;aspect-ratio:2/3;border-radius:12px}
-.qcard b{font-size:12px;line-height:1.2;text-align:center;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word}
+.qhd{display:flex;align-items:center;justify-content:space-between;margin:18px 0 10px}.qhd h2{margin:0}.qlnk{font-size:13px;font-weight:600;color:var(--ac);cursor:pointer}
+.cur-btn{flex:1;padding:13px 16px;font-size:15px;border-radius:999px;text-align:center}
+.cur-more{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px;padding:12px 15px;border-radius:16px;background:var(--ch);border:1px solid var(--bd);font-size:13px;font-weight:500;cursor:pointer;color:var(--tx)}
+.cur-more:active{opacity:.8}
+.qlist{display:flex;flex-direction:column;gap:10px;position:relative}
+.qcard2{display:flex;align-items:center;gap:12px;padding:12px;border-radius:20px;position:relative;transition:transform .16s ease,box-shadow .16s ease}
+.qcard2.drag{z-index:5;opacity:.92;box-shadow:0 18px 40px var(--gs),0 0 0 2px var(--ac);transition:none}
+.qcard2 .cv{width:60px;height:86px;border-radius:12px;flex:none}
+.qcard2 .qinfo{flex:1;min-width:0;cursor:pointer}
+.qcard2 .qinfo b{display:block;font-size:15px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qgrip{width:38px;height:54px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;flex:none;cursor:grab;touch-action:none;color:var(--mu);border-radius:12px}
+.qgrip i{display:block;width:18px;height:2px;border-radius:2px;background:currentColor}
+.qgrip:active{cursor:grabbing;background:var(--ch)}
 .qitem{display:flex;align-items:center;gap:10px;padding:10px;margin:0;border-radius:18px}.qitem .cv{width:44px;height:66px;border-radius:10px}.qitem .tx-mid{flex:1;min-width:0}
 .qbtns{display:flex;align-items:center;gap:4px;flex:none}.qbtns .ib{width:34px;height:34px;border-radius:12px;font-size:14px}
+.an-hd{display:flex;align-items:center;justify-content:space-between;gap:10px}.an-x{width:38px;height:38px;border-radius:14px;font-size:20px;line-height:1;flex:none}
+.bmeta{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
+.bm-i{padding:6px 8px;border-radius:12px;background:var(--ch);border:1px solid var(--bd);text-align:center;min-width:0}
+.bm-i span{display:block;font-size:9px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mu);line-height:1.1}
+.bm-i b{display:block;font-size:12px;font-weight:700;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.2}
+main.lib-cur{padding:12px 14px 96px;min-height:100vh;display:flex;flex-direction:column}
+main.lib-cur .top{margin-bottom:8px}
+main.lib-cur .cur-h{font-size:15px;margin:2px 0 8px}
+main.lib-cur .cur-cd{padding:14px;margin-bottom:10px;border-radius:24px}
+main.lib-cur .cur-cd .cv{width:62px;height:90px;border-radius:12px}
+main.lib-cur .cur-cd .bar{height:8px;margin:8px 0 4px}
+main.lib-cur .cur-cd .note{padding:8px 11px;margin:8px 0;font-size:12.5px;line-height:1.35}
+main.lib-cur .cur-btn{padding:11px 14px;font-size:14.5px}
+main.lib-cur .cur-more{margin-top:9px;padding:10px 13px;font-size:12.5px;border-radius:14px}
+main.lib-cur .qhd{margin:12px 0 8px}
+main.lib-cur .qhd h2{font-size:15px}
+main.lib-cur .qlist{flex:1;display:flex;flex-direction:column;gap:10px;justify-content:flex-start}
+main.lib-cur .qcard2{padding:11px 12px;gap:12px;border-radius:18px;flex:1;max-height:122px}
+main.lib-cur .qcard2 .cv{width:50px;height:72px;border-radius:10px}
+main.lib-cur .qcard2 .qinfo b{font-size:14.5px}
+main.lib-cur .qcard2 .qinfo .mu{font-size:12px;line-height:1.3}
+main.lib-cur .qcard2 .tag{font-size:10.5px;padding:2px 8px;margin:3px 4px 0 0}
+main.lib-cur .qgrip{width:36px;height:48px}
+main.lib-ana{padding-bottom:96px;min-height:100vh;display:flex;flex-direction:column}
+.ana-fill{flex:1;display:flex;flex-direction:column;gap:10px}.ana-fill .card{margin:0}.ana-grow{flex:1;display:flex;flex-direction:column}
 /* crop overlay */
 #cp{position:fixed;inset:0;z-index:60;display:none;flex-direction:column;background:var(--bg);color:var(--tx);touch-action:none;user-select:none;-webkit-user-select:none}
 #cp.on{display:flex}
@@ -159,7 +194,8 @@ const savedTheme=()=>{try{return localStorage.getItem('lh_theme')||'auto'}catch(
 const DEF=()=>({user:'',theme:savedTheme(),rt:'20:00',lt:'21:30',books:[],tx:[],inc:{},accounts:[],goals:[],wk:{s:'',items:[],hist:[]},todo:[]});
 let S=DEF(),ready=false,V='home',T={lib:'cur',money:'trk',study:'plan'},mon=today().slice(0,7),cf='all',cq='',cso=false,R={m:'7',f:addDays(today(),-6),t:today()},OP={};
 const inR=d=>d>=R.f&&d<=R.t;
-function fix(){S.books.forEach(b=>{if(b.ml){b.ti=b.ti&&b.ti!==b.ml?b.ti+' / '+b.ml:b.ml;delete b.ml}});const cs=S.books.filter(b=>b.st=='cur').sort((a,b)=>(a.start||'9999').localeCompare(b.start||'9999'));if(cs.length>1)cs.slice(1).forEach((b,i)=>{b.st='plan';b.qo=-(cs.length-i)});normQ();if(!S.wk||!S.wk.items)S.wk={s:'',items:[],hist:[]};if(!S.themeV){S.theme='auto';S.themeV=1}if(!S.theme)S.theme='auto';if(!Array.isArray(S.accounts))S.accounts=[]}
+const MAX_Q=3;
+function fix(){S.books.forEach(b=>{if(b.ml){b.ti=b.ti&&b.ti!==b.ml?b.ti+' / '+b.ml:b.ml;delete b.ml}});const cs=S.books.filter(b=>b.st=='cur').sort((a,b)=>(a.start||'9999').localeCompare(b.start||'9999'));if(cs.length>1)cs.slice(1).forEach((b,i)=>{b.st='plan';b.qo=-(cs.length-i)});const pq=planQ();pq.forEach((b,i)=>{if(i<MAX_Q)b.qo=i;else{b.st='col';delete b.qo}});if(!S.wk||!S.wk.items)S.wk={s:'',items:[],hist:[]};if(!S.themeV){S.theme='auto';S.themeV=1}if(!S.theme)S.theme='auto';if(!Array.isArray(S.accounts))S.accounts=[]}
 /* icons */
 const IC={home:'<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',book:'<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>',
  cap:'<path d="M22 9 12 4 2 9l10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/>',check:'<path d="m9 11 3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>',menu:'<path d="M4 7h16M4 12h16M4 17h10"/>',plus:'<path d="M12 5v14M5 12h14"/>',
@@ -258,9 +294,9 @@ async function openCrop(file,inp,cb){
  $('#cp-full').onclick=()=>{const f_=S_.file,done=S_.cb;cropClose();rs(f_,done)};
  $('#cp-retake').onclick=()=>{const el=S_.inp;cropClose();if(el){el.value='';el.click()}};
  $('#cp-cx').onclick=()=>cropClose();}
-let formCx=null;
-const close=()=>{const cb=formCx;formCx=null;$('#ov').classList.remove('on','mid');if(cb)cb()};
-$('#ov').onclick=e=>{if(e.target.id==='ov'){close();render()}};
+let formCx=null,ovAnId=null;
+function ovClose(){const cb=formCx;formCx=null;ovAnId=null;$('#ov').classList.remove('on','mid');if(cb)cb()}
+$('#ov').onclick=e=>{if(e.target.id==='ov'){ovClose();render()}};
 function form(title,fields,v,ok,del,onCx){const F={...v},sh=$('#sh');formCx=onCx||null;
  const col=()=>sh.querySelectorAll('[data-k]').forEach(e=>{F[e.dataset.k]=e.tagName=='DIV'?+e.dataset.v:e.type=='number'?(e.value===''?'':+e.value):e.value.trim()});
  const draw=()=>{sh.innerHTML=`<h2 style="margin:0">${title}</h2>`+fields.filter(f=>!f.if||f.if(F)).map(f=>{const x=F[f.k]??f.d??'';let e;
@@ -274,9 +310,9 @@ function form(title,fields,v,ok,del,onCx){const F={...v},sh=$('#sh');formCx=onCx
   sh.querySelectorAll('select[data-r]').forEach(s=>s.onchange=()=>{col();draw()});
   sh.querySelectorAll('[data-img]').forEach(i=>i.onchange=()=>{if(i.files[0])openCrop(i.files[0],i,d=>{col();F[i.dataset.img]=d;draw()})});
   sh.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{col();F[b.dataset.rm]='';draw()});
-  $('#cx').onclick=()=>{close();render()};
-  $('#sv').onclick=()=>{col();const r=ok(F);if(r===false)return;formCx=null;save();if(r!=='keep')close();render()};
-  if(del)$('#dl2').onclick=()=>{const r=del();formCx=null;save();if(r!=='keep')close();render()}};
+  $('#cx').onclick=()=>{ovClose();render()};
+  $('#sv').onclick=()=>{col();const r=ok(F);if(r===false)return;formCx=null;save();if(r!=='keep')ovClose();render()};
+  if(del)$('#dl2').onclick=()=>{const r=del();formCx=null;save();if(r!=='keep')ovClose();render()}};
  draw();$('#ov').classList.remove('mid');$('#ov').classList.add('on')}
 /* ===== charts (always drawn with a frame, even when empty) ===== */
 const hue=n=>{let h=0;for(const c of String(n))h=(h*31+c.charCodeAt(0))%360;return `hsl(${h} 68% 54%)`};
@@ -300,26 +336,28 @@ function donut(Q,ctr,sub){const t=sum(Q,x=>x.v),C=2*Math.PI*40;let o=0,s='<circl
  s+=`<text x="60" y="${sub?58:64}" font-size="${String(ctr).length>7?10:14}" font-weight="700" text-anchor="middle" fill="var(--tx)">${t?ctr:'—'}</text>${sub?`<text x="60" y="72" font-size="8" text-anchor="middle" fill="var(--mu)">${t?sub:'no data'}</text>`:''}`;
  return `<div class="dn"><svg viewBox="0 0 120 120" width="150" height="150">${s}</svg><div class="lg">${Q.map(x=>`<div><i style="background:${x.c}"></i>${x.l}<b>${x.t??x.v}${t?' · '+Math.round(x.v/t*100)+'%':''}</b></div>`).join('')}</div></div>`}
 function hb(Q,msg){if(!Q.length)return `<div class="hb sk"><div class="hr"><span class="l"></span><span class="l" style="width:40px"></span></div><div class="bar"><i></i></div></div>`.repeat(3)+`<div class="mu cap">${msg}</div>`;
- const mx=Math.max(...Q.map(r=>r.v),1);return Q.map(r=>`<div class="hb" style="--c:${r.c}"><div class="hr"><span><i style="background:${r.c}"></i>${esc(r.l)}</span><b>${r.f}</b></div><div class="bar"><i style="width:${r.v/mx*100}%"></i></div></div>`).join('')}
+ const mx=Math.max(...Q.map(r=>r.v),1);return Q.map(r=>`<div class="hb" style="--c:${r.c}"><div class="hr"><span><i style="background:${r.c}"></i>${esc(r.l)}</span><b>${r.f}</b></div><div class="bar"><i style="width:${r.m?Math.min(100,r.v/r.m*100):r.v/mx*100}%"></i></div></div>`).join('')}
 const cd=(t,b,x='')=>`<div class="g card ${x}"><div class="ct">${t}</div>${b}</div>`;
 const sc=(a,b)=>`<div class="g"><b>${a}</b><span class="mu">${b}</span></div>`;
-function rf(){return `<div class="row"><span class="chip ${R.m=='7'?'on':''}" onclick="setR('7')">Last 7 days</span><span class="chip ${R.m=='m'?'on':''}" onclick="setR('m')">This month</span><span class="chip ${R.m=='c'?'on':''}" onclick="setR('c')">Custom</span></div>`+(R.m=='c'?`<div class="row"><input type="date" value="${R.f}" onchange="R.f=this.value;render()" style="flex:1"><input type="date" value="${R.t}" onchange="R.t=this.value;render()" style="flex:1"></div>`:'')}
-function setR(m){R.m=m;const t=today();if(m=='7'){R.f=addDays(t,-6);R.t=t}if(m=='m'){R.f=t.slice(0,8)+'01';R.t=t}render()}
+function rf(){return `<div class="row"><span class="chip ${R.m=='7'?'on':''}" onclick="setR('7')">Last 7 days</span><span class="chip ${R.m=='m'?'on':''}" onclick="setR('m')">This month</span><span class="chip ${R.m=='c'?'on':''}" onclick="setR('c')">Custom</span></div>`+(R.m=='c'?`<div class="row"><input type="date" value="${R.f}" onchange="R.f=this.value;ovAnId?curAnalytics(ovAnId):render()" style="flex:1"><input type="date" value="${R.t}" onchange="R.t=this.value;ovAnId?curAnalytics(ovAnId):render()" style="flex:1"></div>`:'')}
+function setR(m){R.m=m;const t=today();if(m=='7'){R.f=addDays(t,-6);R.t=t}if(m=='m'){R.f=t.slice(0,8)+'01';R.t=t}if(ovAnId)curAnalytics(ovAnId);else render()}
 const dl=()=>{const o=[];for(let d=R.f,i=0;d<=R.t&&i<62;d=addDays(d,1),i++)o.push(d);return o};
 /* ===== shell: header, drawer, nav, back ===== */
-const head=t=>`<div class="top"><button class="ib" onclick="drawer(1)" aria-label="Menu">${ic('menu',22)}</button><h1>${t}</h1></div>`;
+const head=(t,r='')=>`<div class="top"><button class="ib" onclick="drawer(1)" aria-label="Menu">${ic('menu',22)}</button><h1>${t}</h1>${r}</div>`;
 const em=t=>`<div class="empty">${t}</div>`,nm=b=>b.ti||'',tt=b=>esc(b.ti||'');
 const cv=b=>b.img?`<img class="cv" src="${b.img}">`:`<div class="cv">${ic('book',26)}</div>`;
 const drawer=o=>$('#dr').classList.toggle('on',!!o);
-function go(v){V=v;drawer(0);render();scrollTo(0,0)}
-const TABS={lib:[['cur','read','Current'],['fin','done','Finished'],['wish','bag','Wishlist'],['col','layers','Collection']],money:[['trk','receipt','Tracker'],['goal','target','Goals'],['ana','chart','Analytics']],study:[['plan','cal','Weekly plan'],['ana','chart','Analytics']]};
-const FAB={lib:{cur:"pickPlan()",fin:"editBook(0,{st:'fin'})",wish:"editBook(0,{st:'wish',wh:'online'})",col:"editBook(0,{st:'plan'})"},money:{trk:'editTx()',goal:'editGoal()'},study:{plan:'editSt()'}};
+let prevV='home';
+function go(v){if(v!==V&&V!=='settings')prevV=V;V=v;drawer(0);render();scrollTo(0,0)}
+const TABS={lib:[['cur','read','Current'],['fin','done','Finished'],['ana','chart','Analytics'],['col','layers','Collection']],money:[['trk','receipt','Tracker'],['goal','target','Goals'],['ana','chart','Analytics']],study:[['plan','cal','Weekly plan'],['ana','chart','Analytics']]};
+const FAB={lib:{cur:"pickPlan()",fin:"editBook(0,{st:'fin'})",wish:"editBook(0,{st:'wish',wh:'online'})",col:"editBook(0,{st:'col'})"},money:{trk:'editTx()',goal:'editGoal()'},study:{plan:'editSt()'}};
 const fabAct=()=>V=='todo'?'editTd()':(FAB[V]||{})[T[V]];
 function fabGo(){const a=fabAct();if(a)(0,eval)(a)}
 function navR(){const t=TABS[V],n=$('#nav'),f=$('#fab'),a=fabAct();n.style.display=t?'flex':'none';if(t)n.innerHTML=t.map(x=>`<button class="${T[V]==x[0]?'on':''}" onclick="T.${V}='${x[0]}';render();scrollTo(0,0)">${ic(x[1],22)}${x[2]}</button>`).join('');
  f.style.display=a?'grid':'none';f.innerHTML=ic('plus',28);f.style.bottom=t?'92px':'24px';$('#ts').style.bottom=t?'160px':'100px'}
-function onBack(){if($('#cp').classList.contains('on')){cropClose();return}if($('#ov').classList.contains('on')){close();render();return}if($('#dr').classList.contains('on')){drawer(0);return}
- if(V!='home'){if(TABS[V]&&T[V]!=TABS[V][0][0]){T[V]=TABS[V][0][0];render();scrollTo(0,0);return}go('home');return}
+function onBack(){if($('#cp').classList.contains('on')){cropClose();return}if($('#ov').classList.contains('on')){ovClose();render();return}if($('#dr').classList.contains('on')){drawer(0);return}
+ if(V=='settings'){go(prevV||'home');return}
+ if(V!='home'&&TABS[V]&&T[V]!=TABS[V][0][0]){T[V]=TABS[V][0][0];render();scrollTo(0,0);return}
  try{NP.App.exitApp()}catch(e){}}
 function drawerR(){const it=(v,i,l)=>`<div class="mi ${V==v?'on':''}" onclick="go('${v}')">${ic(i,22)}${l}</div>`;
  $('#dp').innerHTML=`<div class="dh"><div class="av">${esc((S.user||'?')[0].toUpperCase())}</div><div><span class="mu">Hello,</span><b>${esc(S.user||'there')}</b></div></div>
@@ -344,7 +382,7 @@ function settingsV(){return head('Settings')+cd('Profile',`<label class="fl">You
  cd('Notifications',`<label class="fl">Daily reading reminder</label><input type="time" value="${S.rt||''}" onchange="S.rt=this.value;save()"><label class="fl">Daily reminder to log pages and hours</label><input type="time" value="${S.lt||''}" onchange="S.lt=this.value;save()"><div class="row"><button class="btn s" onclick="askN()">Enable / test notifications</button></div>`)+
  cd('Backup and storage',`<div class="mu">Your data is stored on this phone and the app works fully offline. Make a backup now and then.</div><div class="row"><button class="btn s" onclick="backup()">Backup to Documents</button><button class="btn s o" onclick="shareB()">Share backup</button></div><div class="row"><label class="btn s o">Restore from file<input type="file" accept="*/*" hidden onchange="restore(this.files[0])"></label></div>${S.lb?`<div class="mu">Last automatic backup: ${S.lb}</div>`:''}`)}
 /* ===== library ===== */
-function lib(){return head('My Library')+({cur:curV,fin:finV,wish:wishV,col:colV}[T.lib])()}
+function lib(){const wc=S.books.filter(b=>b.st=='wish').length,wbtn=`<button class="ib ${T.lib=='wish'?'on':''}" onclick="T.lib=T.lib=='wish'?'cur':'wish';render();scrollTo(0,0)" aria-label="Wishlist">${ic('bag',21)}${wc&&T.lib!='wish'?`<span class="ib-bdg">${wc}</span>`:''}</button>`;return head(T.lib=='wish'?'Wishlist':'My Library',wbtn)+({cur:curV,fin:finV,ana:libAnaV,wish:wishV,col:colV}[T.lib])()}
 const tot=b=>sum(b.logs||[],l=>l.p||0);
 function proj(b){const L=b.logs||[],rd=tot(b),rem=Math.max(0,(b.pg||0)-rd),t=today(),s0=b.start||(L[0]&&L[0].d)||t,days=Math.max(1,dd(s0,t)+1);
  if(!rd)return{rd,rem,ok:true,msg:'Log your first reading day to see when you will finish.'};
@@ -354,66 +392,120 @@ function proj(b){const L=b.logs||[],rd=tot(b),rem=Math.max(0,(b.pg||0)-rd),t=tod
 const tg=x=>x?`<span class="tag">${esc(x)}</span>`:'';
 const curBook=()=>S.books.find(b=>b.st=='cur')||null;
 const planQ=()=>S.books.filter(b=>b.st=='plan').sort((a,b)=>(typeof a.qo=='number'?a.qo:1e9)-(typeof b.qo=='number'?b.qo:1e9));
-function normQ(){planQ().forEach((b,i)=>{b.qo=i})}
+const colAvail=()=>S.books.filter(b=>b.st=='col'||!b.st);
+function normQ(){const Q=planQ();Q.forEach((b,i)=>{if(i<MAX_Q)b.qo=i;else{b.st='col';delete b.qo}})}
 function toQTop(b){b.st='plan';b.qo=-1;normQ()}
-function toQEnd(b){b.st='plan';b.qo=1e9;normQ()}
+function toQEnd(b){if(planQ().filter(x=>x.id!==b.id).length>=MAX_Q)return false;b.st='plan';b.qo=1e9;normQ();return true}
+function rmFromQ(id){const b=S.books.find(x=>x.id==id);if(!b)return;b.st='col';delete b.qo;normQ();save();ovClose();render();toast('Removed from queue')}
 function promoteNext(){const nx=planQ()[0];if(!nx)return false;nx.st='cur';nx.start=today();delete nx.qo;normQ();toast('Next book: '+nm(nx));notify('Next book',nm(nx));save();return true}
+const fmtD=d=>d?`${dn(d)} ${mn(d)}`:'—';
+const bMeta=b=>`<div class="bmeta"><div class="bm-i"><span>Pages</span><b>${b.pg||'—'}</b></div><div class="bm-i"><span>Started</span><b>${fmtD(b.start)}</b></div><div class="bm-i"><span>Target</span><b>${fmtD(b.est)}</b></div></div>`;
 function curV(){const b=curBook(),Q=planQ();
- const curHtml=b?curCard(b):em('No book in progress.<br>Tap + to pick one from your Collection.');
- const qHtml=`<div class="qhd"><h2>Next planning to read</h2>${Q.length?`<span class="qlnk" onclick="queueSheet()">See all</span>`:''}</div>`+
-  (Q.length?`<div class="qrow">${Q.map(x=>`<div class="g qcard" onclick="bookModal('${x.id}')">${cv(x)}<b>${tt(x)}</b></div>`).join('')}</div>`:`<div class="g card mu" style="text-align:center;padding:18px 12px">Your reading queue is empty.<br>Add books to Collection with status “Planning to read”.</div>`);
+ const curHtml=`<h2 class="cur-h" style="margin:2px 0 8px">Currently reading</h2>`+(b?curCard(b):`<div class="g card empty" style="padding:20px 14px">No book in progress.<br>Tap + to pick one from your Collection.</div>`);
+ const qHtml=`<div class="qhd"><h2>Next planning to read</h2><span class="mu" style="font-weight:600">${Q.length}/${MAX_Q}</span></div>`+
+  (Q.length?`<div class="qlist" id="qlist">${Q.map(x=>`<div class="g qcard2" data-qid="${x.id}">${cv(x)}<div class="qinfo" onclick="bookModal('${x.id}')"><b>${tt(x)}</b><div class="mu">${esc(x.au||'Unknown writer')}</div><div>${tg(x.la)}${tg(x.ge)}</div><div class="mu" style="margin-top:2px">${x.pg||'?'} pages</div></div><div class="qgrip" data-grip="${x.id}" aria-label="Drag to reorder"><i></i><i></i><i></i></div></div>`).join('')}</div>`:`<div class="g card mu" style="text-align:center;padding:16px 12px">No books in queue yet.<br>Tap + to add up to ${MAX_Q} books from your Collection.</div>`);
  return curHtml+qHtml}
-function queueSheet(){const Q=planQ(),sh=$('#sh');
- sh.innerHTML=`<div class="sh-hd"><h2 style="margin:0">Next planning to read</h2><span class="mu">${Q.length} book${Q.length==1?'':'s'}</span></div>`+
- (Q.length?Q.map((b,i)=>`<div class="g qitem">${cv(b)}<div class="tx-mid" onclick="bookModal('${b.id}')" style="cursor:pointer"><b style="display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${tt(b)}</b><div class="mu" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(b.au||'Unknown writer')}</div></div><div class="qbtns"><button class="ib" aria-label="Move up" ${i==0?'disabled style="opacity:.35"':''} onclick="moveQ('${b.id}',-1)">▲</button><button class="ib" aria-label="Move down" ${i==Q.length-1?'disabled style="opacity:.35"':''} onclick="moveQ('${b.id}',1)">▼</button><button class="btn s" onclick="startB('${b.id}')">Start now</button></div></div>`).join(''):'<div class="mu" style="text-align:center;padding:18px 8px">No books in queue.</div>')+
- `<div class="row"><button class="btn o" style="width:100%" onclick="close();render()">Close</button></div>`;
- $('#ov').classList.remove('mid');$('#ov').classList.add('on')}
-function moveQ(id,dir){const Q=planQ(),i=Q.findIndex(b=>b.id==id),j=i+dir;if(i<0||j<0||j>=Q.length)return;const tmp=Q[i].qo;Q[i].qo=Q[j].qo;Q[j].qo=tmp;normQ();save();queueSheet()}
-function pickPlan(){const Q=planQ(),hasCur=!!curBook(),sh=$('#sh');
- sh.innerHTML=`<div class="sh-hd"><h2 style="margin:0">Pick from Collection</h2></div>`+
- (Q.length?`<div class="mu">${hasCur?'A book is already in progress. Picking one moves it to the top of your queue.':'Pick a book to start reading now.'}</div>`+
-  Q.map(b=>`<div class="g qitem" style="cursor:pointer" onclick="pickPlanBook('${b.id}')">${cv(b)}<div class="tx-mid"><b style="display:block;font-size:14px">${tt(b)}</b><div class="mu">${esc(b.au||'Unknown writer')}${b.pg?' · '+b.pg+' pgs':''}</div></div><span class="qlnk">${hasCur?'Read next':'Start'}</span></div>`).join(''):
-  '<div class="mu" style="text-align:center;padding:20px 8px">No books waiting in your Collection.<br>Add books in Collection with status “Planning to read”.</div>')+
- `<div class="row"><button class="btn o" style="width:100%" onclick="close();render()">Close</button></div>`;
+function bindQueueDrag(){const list=$('#qlist');if(!list)return;
+ list.querySelectorAll('[data-grip]').forEach(g=>{
+  g.onpointerdown=e=>{e.preventDefault();e.stopPropagation();
+   const card=g.closest('.qcard2');if(!card)return;
+   const cards=[...list.querySelectorAll('.qcard2')];if(cards.length<2)return;
+   let startY=e.clientY,curIdx=cards.indexOf(card),rects=cards.map(c=>c.getBoundingClientRect());
+   const stepH=rects[1].top-rects[0].top;
+   card.classList.add('drag');g.setPointerCapture&&g.setPointerCapture(e.pointerId);
+   const onMove=ev=>{const dy=ev.clientY-startY;card.style.transform=`translateY(${dy}px)`;
+    let target=Math.max(0,Math.min(cards.length-1,Math.round(curIdx+dy/Math.max(stepH,40))));
+    cards.forEach((c,i)=>{if(c===card)return;let shift=0;
+     if(curIdx<target&&i>curIdx&&i<=target)shift=-stepH;
+     else if(curIdx>target&&i>=target&&i<curIdx)shift=stepH;
+     c.style.transform=shift?`translateY(${shift}px)`:''})};
+   const onUp=ev=>{g.onpointermove=null;g.onpointerup=null;g.onpointercancel=null;
+    const dy=ev.clientY-startY,target=Math.max(0,Math.min(cards.length-1,Math.round(curIdx+dy/Math.max(stepH,40))));
+    card.classList.remove('drag');cards.forEach(c=>c.style.transform='');
+    if(target!==curIdx){const Q=planQ(),mv=Q.splice(curIdx,1)[0];Q.splice(target,0,mv);Q.forEach((b,i)=>{b.qo=i});save();render()}};
+   g.onpointermove=onMove;g.onpointerup=onUp;g.onpointercancel=onUp}})}
+let pqSearch='';
+function pickPlan(){const hasCur=!!curBook(),Q=planQ(),A=colAvail(),sh=$('#sh');pqSearch='';
+ if(hasCur&&Q.length>=MAX_Q){
+  sh.innerHTML=`<div class="an-hd"><h2 style="margin:0">Queue is full</h2><button class="ib an-x" aria-label="Close" onclick="ovClose();render()">×</button></div><div class="mu" style="padding:10px 0">You can add a maximum of ${MAX_Q} books to “Next planning to read”. Finish your current book or remove one from the queue to add another.</div><div class="row"><button class="btn o" style="width:100%" onclick="ovClose();render()">Close</button></div>`;
+  $('#ov').classList.remove('mid');$('#ov').classList.add('on');return}
+ const draw=()=>{const q=pqSearch.trim().toLowerCase(),L=A.filter(b=>!q||((b.ti||'')+' '+(b.au||'')).toLowerCase().includes(q));
+  const listEl=$('#pp-list');if(!listEl)return;
+  listEl.innerHTML=L.length?L.map(b=>`<div class="g qitem" style="cursor:pointer" onclick="pickPlanBook('${b.id}')">${cv(b)}<div class="tx-mid"><b style="display:block;font-size:14px">${tt(b)}</b><div class="mu">${esc(b.au||'Unknown writer')}${b.pg?' · '+b.pg+' pgs':''}</div></div><span class="qlnk">${hasCur?'Add':'Start'}</span></div>`).join(''):
+   `<div class="mu" style="text-align:center;padding:20px 8px">${A.length?'No matching books found.':'No books available in your Collection.<br>Add books in the Collection tab first.'}</div>`};
+ sh.innerHTML=`<div class="an-hd"><h2 style="margin:0">Pick from Collection</h2><button class="ib an-x" aria-label="Close" onclick="ovClose();render()">×</button></div>`+
+  `<div class="mu">${hasCur?'Pick a book to add to “Next planning to read” ('+Q.length+'/'+MAX_Q+').':'Pick a book to start reading now.'}</div>`+
+  (A.length?`<input id="pp-q" placeholder="Search by name or writer" value="" autocomplete="off">`:'')+
+  `<div id="pp-list" style="display:grid;gap:8px;max-height:52vh;overflow:auto"></div>`+
+  `<div class="row"><button class="btn o" style="width:100%" onclick="ovClose();render()">Close</button></div>`;
+ draw();const inp=$('#pp-q');if(inp)inp.oninput=()=>{pqSearch=inp.value;draw()};
  $('#ov').classList.remove('mid');$('#ov').classList.add('on')}
 function pickPlanBook(id){const b=S.books.find(x=>x.id==id);if(!b)return;
- if(curBook()){toQTop(b);save();close();render();toast('Read next: '+nm(b))}
+ if(curBook()){if(!toQEnd(b)){toast('Maximum '+MAX_Q+' books in Next planning to read');return}save();ovClose();render();toast('Added to queue: '+nm(b))}
  else{form('Start reading – '+esc(nm(b)),[{k:'est',l:'Estimated date to finish (optional)',t:'date'}],{est:b.est||''},o=>{b.st='cur';b.start=today();b.est=o.est||'';delete b.qo;normQ()})}}
-function curCard(b){const p=proj(b),pc=b.pg?Math.min(100,Math.round(p.rd/b.pg*100)):0,rows=(b.logs||[]).filter(l=>inR(l.d)).sort((a,c)=>a.d.localeCompare(c.d)).map(l=>({l:l.d.slice(5),p:l.p,h:l.h}));
- return `<div class="g card"><div class="bk">${cv(b)}<div style="flex:1;min-width:0"><b>${tt(b)}</b><div class="mu">${esc(b.au||'Unknown writer')}</div><div>${tg(b.la)}${tg(b.ge)}</div><div class="mu" style="margin-top:4px">${b.pg||'?'} pages · started ${b.start||'—'} · target ${b.est||'—'}</div></div></div>
+function curCard(b){const p=proj(b),pc=b.pg?Math.min(100,Math.round(p.rd/b.pg*100)):0;
+ return `<div class="g card cur-cd"><div class="bk">${cv(b)}<div style="flex:1;min-width:0"><b>${tt(b)}</b><div class="mu">${esc(b.au||'Unknown writer')}</div><div>${tg(b.la)}${tg(b.ge)}</div></div></div>
+ ${bMeta(b)}
+ <div class="bar"><i style="width:${pc}%"></i></div><div class="mu" style="font-size:12px">${p.rd} of ${b.pg||'?'} pages · ${pc}%</div><div class="note ${p.ok?'okn':'badn'}">${p.msg}</div>
+ <div class="row" style="flex-wrap:nowrap;margin:8px 0 0"><button class="btn cur-btn" onclick="logB('${b.id}')">Log today</button><button class="btn o cur-btn" onclick="editBook('${b.id}')">Edit</button></div>
+ <div class="cur-more" onclick="curAnalytics('${b.id}')"><span>Click on the block for knowing more details</span><span style="font-size:18px;line-height:1;color:var(--mu)">›</span></div></div>`}
+function curAnalytics(id){const b=S.books.find(x=>x.id==id);if(!b)return;ovAnId=id;
+ const p=proj(b),pc=b.pg?Math.min(100,Math.round(p.rd/b.pg*100)):0,rows=(b.logs||[]).slice().sort((a,c)=>a.d.localeCompare(c.d)).map(l=>({l:l.d.slice(5),p:l.p,h:l.h})),sh=$('#sh');
+ sh.innerHTML=`<div class="an-hd"><h2 style="margin:0">Reading details</h2><button class="ib an-x" aria-label="Close" onclick="ovClose();render()">×</button></div>
+ <div class="bk">${cv(b)}<div style="flex:1;min-width:0"><b style="font-size:16px">${tt(b)}</b><div class="mu">${esc(b.au||'Unknown writer')}</div><div>${tg(b.la)}${tg(b.ge)}</div></div></div>
+ ${bMeta(b)}
  <div class="bar"><i style="width:${pc}%"></i></div><div class="mu">${p.rd} of ${b.pg||'?'} pages · ${pc}%</div><div class="note ${p.ok?'okn':'badn'}">${p.msg}</div>
- <div class="row"><button class="btn s" onclick="logB('${b.id}')">Log today</button><button class="btn s o" onclick="editBook('${b.id}')">Edit</button></div>
- <details class="an" ${OP[b.id]?'open':''} ontoggle="OP['${b.id}']=this.open"><summary>View detailed reading analysis${ic('down',20)}</summary>${rf()}<div class="ct" style="margin-top:12px">Hours per day and pages read</div>${combo(rows)}<div class="ct" style="margin-top:14px">Pages read vs pages to go</div>${donut([{v:p.rd,c:'#10b981',l:'Read'},{v:p.rem,c:'#f59e0b',l:'To complete'}],pc+'%','read')}</details></div>`}
+ <div class="ct" style="margin-top:8px">Hours per day and pages read</div>${combo(rows)}<div class="ct" style="margin-top:8px">Pages read vs pages to go</div>${donut([{v:p.rd,c:'#10b981',l:'Read'},{v:p.rem,c:'#f59e0b',l:'To complete'}],pc+'%','read')}`;
+ $('#ov').classList.add('on','mid')}
 function logB(id){const b=S.books.find(x=>x.id==id);form('Log reading – '+esc(nm(b)),[{k:'d',l:'Date',t:'date',d:today()},{k:'p',l:'Pages read',t:'number'},{k:'h',l:'Hours spent',t:'number'}],{d:today()},o=>{if(!o.p&&!o.h)return false;o.d=o.d||today();b.logs=b.logs||[];const e=b.logs.find(l=>l.d==o.d);if(e){e.p=o.p||0;e.h=o.h||0}else b.logs.push({d:o.d,p:o.p||0,h:o.h||0});
  if(b.pg&&tot(b)>=b.pg){b.st='fin';b.fin=today();toast('Book finished! Add your rating and review.');notify('Book finished',nm(b));editBook(b.id,null,'Finished! Rate and review',promoteNext);return 'keep'}
  const p=proj(b);toast(p.msg);notify(p.ok?'On track':'Falling behind',p.msg)})}
-function finV(){const L=S.books.filter(b=>b.st=='fin');return L.length?L.map(b=>{const g=(b.logs||[]).slice().sort((a,c)=>a.d.localeCompare(c.d)),days=g.length?dd(g[0].d,g[g.length-1].d)+1:0;
- return `<div class="g card"><div class="bk">${cv(b)}<div style="flex:1;min-width:0"><b>${tt(b)}</b><div class="mu">${esc(b.au||'Unknown writer')}</div><div>${tg(b.la)}${tg(b.ge)}</div><div class="star">${'★'.repeat(b.rt||0)}${'☆'.repeat(5-(b.rt||0))}</div></div></div>${b.rv?`<div style="margin:8px 0">“${esc(b.rv)}”</div>`:''}
- ${g.length?`<div class="note okn">Took ${days} day(s) · ${(sum(g,l=>l.h)/g.length).toFixed(1)} h/day · ${Math.round(tot(b)/days)} pages/day</div>${combo(g.map(l=>({l:l.d.slice(5),p:l.p,h:l.h})))}`:''}
- <div class="row"><button class="btn s o" onclick="editBook('${b.id}')">Rating, review and edit</button></div></div>`}).join(''):em('No finished books yet.')}
+function finData(){const all=S.books.filter(b=>b.st=='fin'),finD=b=>b.fin||((b.logs||[]).map(l=>l.d).sort().pop())||'';
+ const L=all.filter(b=>{const d=finD(b);return d?inR(d):false}).sort((a,c)=>finD(c).localeCompare(finD(a)));
+ const dm={},bm={};
+ S.books.forEach(b=>{(b.logs||[]).forEach(l=>{if(!inR(l.d))return;
+  if(!dm[l.d])dm[l.d]={p:0,h:0};dm[l.d].p+=l.p||0;dm[l.d].h+=l.h||0;
+  const k=b.id;if(!bm[k])bm[k]={l:nm(b)||'Book',v:0,m:b.pg||0};bm[k].v+=l.p||0})});
+ const rows=Object.keys(dm).sort().map(d=>({l:d.slice(5),p:dm[d].p,h:dm[d].h}));
+ const byBook=Object.values(bm).sort((a,c)=>c.v-a.v).map(x=>({l:x.l,v:x.v,m:x.m,c:hue(x.l),f:x.m?`${x.v} / ${x.m} pgs`:`${x.v} pgs`}));
+ const pgs=sum(rows,r=>r.p),hrs=sum(rows,r=>r.h);
+ return{all,finD,L,rows,byBook,pgs,hrs}}
+function libAnaV(){const D=finData(),days=Math.max(1,dl().length);
+ return `<div class="ana-fill">${rf()}<div class="stats">${sc(D.L.length,'Finished')}${sc(D.pgs,'Pages')}${sc(+D.hrs.toFixed(1)+'h','Hours')}</div>`+
+ `<div class="stats two">${sc(Math.round(D.pgs/days),'Pages / day')}${sc(D.all.length,'Total finished')}</div>`+
+ cd('Hours per day and pages read',combo(D.rows))+
+ cd('Pages covered by book',hb(D.byBook,'No pages logged in this range'),'ana-grow')+`</div>`}
+function finV(){const all=S.books.filter(b=>b.st=='fin'),finD=b=>b.fin||((b.logs||[]).map(l=>l.d).sort().pop())||'';
+ const L=all.slice().sort((a,c)=>finD(c).localeCompare(finD(a)));
+ return L.length?L.map(b=>{const g=(b.logs||[]).slice().sort((a,c)=>a.d.localeCompare(c.d)),days=g.length?dd(g[0].d,g[g.length-1].d)+1:0,fd=finD(b);
+  return `<div class="g card"><div class="bk">${cv(b)}<div style="flex:1;min-width:0"><b>${tt(b)}</b><div class="mu">${esc(b.au||'Unknown writer')}</div><div>${tg(b.la)}${tg(b.ge)}${fd?tg('Finished '+fd):''}</div><div class="star">${'★'.repeat(b.rt||0)}${'☆'.repeat(5-(b.rt||0))}</div></div></div>${b.rv?`<div style="margin:8px 0 4px">“${esc(b.rv)}”</div>`:''}
+  ${g.length?`<div class="note okn">Took ${days} day(s) · ${(sum(g,l=>l.h)/g.length).toFixed(1)} h/day · ${Math.round(tot(b)/days)} pages/day</div>`:''}
+  <div class="row" style="margin-top:10px"><button class="btn s o" style="flex:1" onclick="editBook('${b.id}')">Rating, review &amp; edit</button><button class="btn s" style="flex:1" onclick="curAnalytics('${b.id}')">Full analytics</button></div></div>`}).join(''):em('No finished books yet.')}
 function wishV(){const L=S.books.filter(b=>b.st=='wish');return L.length?L.map(b=>`<div class="g card"><div class="bk">${cv(b)}<div style="flex:1;min-width:0"><b>${tt(b)}</b><div class="mu">${esc(b.au||'Unknown writer')}</div><div class="mu">${b.cost?inr(b.cost)+' · ':''}${b.wh=='offline'?'Store: '+esc(b.store||'—'):'Online: '+esc(b.site||'—')}</div>${/^https?:\/\//.test(b.link||'')?`<a href="${esc(b.link)}" target="_blank" rel="noopener">Open book link</a>`:''}</div></div>
  <div class="row"><button class="btn s" onclick="bought('${b.id}')">Mark as bought</button><button class="btn s o" onclick="editBook('${b.id}')">Edit</button></div></div>`).join(''):em('Your wishlist is empty.')}
-function bought(id){const b=S.books.find(x=>x.id==id);toQEnd(b);save();editBook(id,null,'Bought! Replace the cover with your own photo')}
+function bought(id){const b=S.books.find(x=>x.id==id);b.st='col';delete b.qo;save();editBook(id,null,'Bought! Replace the cover with your own photo')}
+function addToQ(id){const b=S.books.find(x=>x.id==id);if(!b)return;if(!toQEnd(b)){toast('Maximum '+MAX_Q+' books in Next planning to read');return}save();ovClose();render();toast('Added to queue: '+nm(b))}
 function startB(id){const b=S.books.find(x=>x.id==id);if(!b)return;const c=curBook();
  if(c&&c.id!==b.id){const sh=$('#sh');
   sh.innerHTML=`<h2 style="margin:0">Already reading a book</h2><div class="mu">You are currently reading <b>${tt(c)}</b>. What would you like to do with <b>${tt(b)}</b>?</div>
-  <div class="row" style="flex-direction:column;align-items:stretch"><button class="btn" id="rn">Read next (top of queue)</button><button class="btn o" id="sw">Switch now (move current to queue)</button><button class="btn o" onclick="close();render()">Cancel</button></div>`;
-  $('#rn').onclick=()=>{toQTop(b);save();close();render();toast('Read next: '+nm(b))};
+  <div class="row" style="flex-direction:column;align-items:stretch"><button class="btn" id="rn">Add to queue (Read next)</button><button class="btn o" id="sw">Switch now (move current to queue)</button><button class="btn o" onclick="ovClose();render()">Cancel</button></div>`;
+  $('#rn').onclick=()=>{toQTop(b);save();ovClose();render();toast('Read next: '+nm(b))};
   $('#sw').onclick=()=>{toQTop(c);b.st='cur';b.start=today();delete b.qo;normQ();save();editBook(id,null,'Start reading – set finish date')};
   $('#ov').classList.add('on','mid');return}
  b.st='cur';b.start=today();delete b.qo;normQ();save();editBook(id,null,'Start reading – set finish date')}
-function colList(){const q=cq.toLowerCase(),L=S.books.filter(b=>b.st!='wish'&&(cf=='all'||b.st==cf)&&(!q||((b.ti||'')+' '+(b.au||'')).toLowerCase().includes(q)));
- return L.length?`<div class="cgrid">${L.map(b=>`<div class="g citem t-${b.st}" onclick="bookModal('${b.id}')">${cv(b)}<b>${tt(b)}</b></div>`).join('')}</div>`:em('No books found.<br>Add the books you own with +.')}
-function bookModal(id){const b=S.books.find(x=>x.id==id);if(!b)return;const sh=$('#sh'),st={cur:'Currently reading',fin:'Finished',plan:'To read'}[b.st]||b.st;
+function colList(){const q=cq.toLowerCase(),L=S.books.filter(b=>b.st!='wish'&&(!q||((b.ti||'')+' '+(b.au||'')).toLowerCase().includes(q)));
+ return L.length?`<div class="cgrid">${L.map(b=>`<div class="g citem" onclick="bookModal('${b.id}')">${cv(b)}<b>${tt(b)}</b></div>`).join('')}</div>`:em('No books found.<br>Add the books you own with +.')}
+function bookModal(id){const b=S.books.find(x=>x.id==id);if(!b)return;const sh=$('#sh'),st={cur:'Currently reading',fin:'Finished',plan:'In queue'}[b.st]||'';
  let extra='';
  if(b.st=='cur'){const p=proj(b),pc=b.pg?Math.min(100,Math.round(p.rd/b.pg*100)):0;extra=`<div class="bar"><i style="width:${pc}%"></i></div><div class="mu">${p.rd} of ${b.pg||'?'} pages · ${pc}% · started ${b.start||'—'} · target ${b.est||'—'}</div><div class="note ${p.ok?'okn':'badn'}">${p.msg}</div>`}
  else if(b.st=='fin'){extra=`<div class="star">${'★'.repeat(b.rt||0)}${'☆'.repeat(5-(b.rt||0))}</div>${b.rv?`<div style="margin:4px 0">“${esc(b.rv)}”</div>`:''}${b.fin?`<div class="mu">Finished ${b.fin}</div>`:''}`}
- sh.innerHTML=`<div class="bk">${cv(b)}<div style="flex:1;min-width:0"><h2 style="margin:0 0 4px">${tt(b)}</h2><div class="mu">${esc(b.au||'Unknown writer')}</div><div>${tg(st)}${tg(b.la)}${tg(b.ge)}</div><div class="mu" style="margin-top:4px">${b.pg||'?'} pages</div></div></div>${extra}<div class="row">${b.st=='plan'?`<button class="btn s" onclick="startB('${b.id}')">Start reading</button>`:''}<button class="btn s" onclick="editBook('${b.id}')">Edit</button><button class="btn s o" onclick="close()">Close</button></div>`;
+ const acts=b.st=='plan'?`<button class="btn s" onclick="startB('${b.id}')">Start now</button><button class="btn s o" onclick="rmFromQ('${b.id}')">Remove</button>`:(b.st=='col'||!b.st?`<button class="btn s" onclick="startB('${b.id}')">Start reading</button>${curBook()&&planQ().length<MAX_Q?`<button class="btn s o" onclick="addToQ('${b.id}')">Add to queue</button>`:''}`:'');
+ sh.innerHTML=`<div class="bk">${cv(b)}<div style="flex:1;min-width:0"><h2 style="margin:0 0 4px">${tt(b)}</h2><div class="mu">${esc(b.au||'Unknown writer')}</div><div>${tg(st)}${tg(b.la)}${tg(b.ge)}</div><div class="mu" style="margin-top:4px">${b.pg||'?'} pages</div></div></div>${extra}<div class="row">${acts}<button class="btn s" onclick="editBook('${b.id}')">Edit</button><button class="btn s o" onclick="ovClose()">Close</button></div>`;
  $('#ov').classList.add('on','mid')}
-function colV(){return `<div class="row" style="flex-wrap:nowrap"><button class="ib" style="flex:none" onclick="cso=!cso;if(!cso)cq='';render();if(cso)setTimeout(()=>{const i=$('#cq');i&&i.focus()},60)" aria-label="Search">${ic('search',20)}</button>${cso?`<input id="cq" placeholder="Search by name or writer" value="${esc(cq)}" oninput="cq=this.value;$('#cl').innerHTML=colList()" style="flex:1;min-width:0">`:'<div style="flex:1"></div>'}<select style="width:auto;flex:none" onchange="cf=this.value;render()">${[['all','All books'],['cur','Current'],['fin','Finished'],['plan','To read']].map(x=>`<option value="${x[0]}" ${cf==x[0]?'selected':''}>${x[1]}</option>`).join('')}</select></div><div class="row mu" style="gap:14px"><span><i class="dot" style="background:#10b981"></i>Current</span><span><i class="dot" style="background:#ef4444"></i>Finished</span><span><i class="dot" style="background:#eab308"></i>To read</span></div><div id="cl">${colList()}</div>`}
+function colV(){return `<div class="row" style="flex-wrap:nowrap;margin-bottom:12px"><button class="ib" style="flex:none" onclick="cso=!cso;if(!cso)cq='';render();if(cso)setTimeout(()=>{const i=$('#cq');i&&i.focus()},60)" aria-label="Search">${ic('search',20)}</button>${cso?`<input id="cq" placeholder="Search by name or writer" value="${esc(cq)}" oninput="cq=this.value;$('#cl').innerHTML=colList()" style="flex:1;min-width:0">`:'<div class="mu" style="flex:1">All your books</div>'}</div><div id="cl">${colList()}</div>`}
 const LA=['Malayalam','English'].map(x=>[x,x]);
 const BF=[{k:'ti',l:'Name of the book (English / മലയാളം)'},{k:'au',l:'Writer',list:'dau'},{k:'la',l:'Language',t:'select',o:LA,d:'Malayalam'},{k:'ge',l:'Genre',list:'dge'},{k:'pg',l:'No. of pages',t:'number'},
- {k:'st',l:'Status',t:'select',r:1,o:[['cur','Currently reading'],['fin','Finished'],['plan','Planning to read']],if:F=>F.st!='wish'},
+ {k:'st',l:'Status',t:'select',r:1,o:[['col','In Collection'],['cur','Currently reading'],['fin','Finished'],['plan','Next planning to read']],if:F=>F.st!='wish'},
  {k:'start',l:'Date of start',t:'date',if:F=>F.st=='cur'},{k:'est',l:'Estimated date to finish',t:'date',if:F=>F.st=='cur'},
  {k:'rt',l:'Your rating',t:'stars',if:F=>F.st=='fin'},{k:'rv',l:'Your review',t:'area',if:F=>F.st=='fin'},
  {k:'cost',l:'Cost (₹)',t:'number',if:F=>F.st=='wish'},{k:'wh',l:'Where to buy',t:'select',r:1,o:[['online','Online'],['offline','Offline store']],if:F=>F.st=='wish'},
@@ -421,10 +513,11 @@ const BF=[{k:'ti',l:'Name of the book (English / മലയാളം)'},{k:'au',l
  {k:'img',l:'Cover photo',t:'img'}];
 function editBook(id,d,title,after){const b=id?S.books.find(x=>x.id==id):null,wasSt=b?b.st:null;
  form(title||(b?'Edit book':'Add book'),BF,b||d,o=>{if(!o.ti)return false;
+  if(o.st=='plan'&&wasSt!='plan'&&planQ().filter(x=>!b||x.id!==b.id).length>=MAX_Q){toast('Maximum '+MAX_Q+' books in Next planning to read');o.st='col'}
   if(o.st=='cur'&&!o.start)o.start=today();if(o.st=='fin'&&!o.fin)o.fin=today();
   const c=curBook();
   if(o.st=='cur'&&c&&(!b||c.id!==b.id))toQTop(c);
-  if(b){Object.assign(b,o);if(o.st=='plan'&&wasSt!='plan')toQEnd(b);else if(o.st=='cur'){delete b.qo;normQ()}else if(o.st=='fin'){delete b.qo;normQ()}}
+  if(b){Object.assign(b,o);if(o.st=='plan'&&wasSt!='plan')toQEnd(b);else if(o.st=='cur'||o.st=='fin'||o.st=='col'){delete b.qo;normQ()}}
   else{const nb={id:uid(),logs:[],...o};if(o.st=='plan')nb.qo=1e9;S.books.push(nb);normQ()}
   if(after)after();
   else if(wasSt=='cur'&&o.st=='fin')promoteNext()},
@@ -468,17 +561,17 @@ function trkV(){const A=S.accounts||[],tb=totalAccBal(),X=S.tx.filter(t=>t.d.sta
  (list.length?list.map(t=>{const isInc=t.type=='inc',acc=accById(t.accId),sub=[t.why&&t.c!='Other'?t.why:'',acc?acc.name:t.d].filter(Boolean).join(' · ')||t.d;
   return `<div class="g tx-row" onclick="editTx('${t.id}')"><div class="tx-ico">${catIcon(t)}</div><div class="tx-mid"><b>${esc(cn(t))}</b><div class="mu">${esc(sub)}</div></div><div class="tx-r"><b class="${isInc?'pos':'neg'}">${isInc?'+':'−'}${inr(t.a)}</b>${acc?`<span class="acc-pill">${accBadge(acc)}${esc(acc.name)}</span>`:`<span class="mu" style="font-size:11px">${t.d}</span>`}</div></div>`}).join(''):em('No transactions for '+monLabel(mon)+'.<br>Tap + to add.'))}
 function pickMonth(){let yr=+mon.slice(0,4),cm=+mon.slice(5,7);const sh=$('#sh');
- const draw=()=>{sh.innerHTML=`<div class="sh-hd"><h2 style="margin:0">Select Month</h2><button class="btn s o" onclick="mon=today().slice(0,7);close();render()">This month</button></div>
+ const draw=()=>{sh.innerHTML=`<div class="sh-hd"><h2 style="margin:0">Select Month</h2><button class="btn s o" onclick="mon=today().slice(0,7);ovClose();render()">This month</button></div>
  <div class="sh-hd" style="margin:4px 0"><button class="ib" id="py">‹</button><b style="font-size:17px">${yr}</b><button class="ib" id="ny">›</button></div>
  <div class="mgrid">${MO.map((m,i)=>`<button class="${yr+'-'+P(i+1)==mon?'on':''}" data-m="${i+1}">${m}</button>`).join('')}</div>
- <div class="row"><button class="btn o" style="width:100%" onclick="close()">Cancel</button></div>`;
+ <div class="row"><button class="btn o" style="width:100%" onclick="ovClose()">Cancel</button></div>`;
   $('#py').onclick=()=>{yr--;draw()};$('#ny').onclick=()=>{yr++;draw()};
-  sh.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{mon=yr+'-'+P(b.dataset.m);close();render()})};
+  sh.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{mon=yr+'-'+P(b.dataset.m);ovClose();render()})};
  draw();$('#ov').classList.remove('mid');$('#ov').classList.add('on')}
 function mgrAccounts(){const A=S.accounts||[],sh=$('#sh');
  sh.innerHTML=`<div class="sh-hd"><h2 style="margin:0">Accounts</h2><b style="color:var(--ac)">${inr(totalAccBal())}</b></div>
  ${A.length?A.map(a=>`<div class="g tx-row" style="margin:0" onclick="editAccount('${a.id}')">${accBadge(a,1)}<div class="tx-mid"><b>${esc(a.name)}</b><div class="mu">${esc(a.type||'Bank')}</div></div><b>${inr(a.bal)}</b></div>`).join(''):'<div class="mu" style="text-align:center;padding:18px 8px">No bank accounts added yet.<br>Add one to track balances automatically.</div>'}
- <div class="row"><button class="btn" style="flex:1" onclick="editAccount()">+ Add bank account</button><button class="btn o" onclick="close();render()">Done</button></div>`;
+ <div class="row"><button class="btn" style="flex:1" onclick="editAccount()">+ Add bank account</button><button class="btn o" onclick="ovClose();render()">Done</button></div>`;
  $('#ov').classList.remove('mid');$('#ov').classList.add('on')}
 function editAccount(id){const a=accById(id);
  form(a?'Edit account':'Add bank account',[
@@ -559,7 +652,7 @@ function editTd(id){const t=S.todo.find(x=>x.id==id),init=t?{...t,rem:t.rd&&t.rt
  t&&(()=>{cancelTdNotif(t.id);S.todo=S.todo.filter(x=>x!==t)}))}
 /* ===== render ===== */
 function render(){if(!ready)return;
- rollWeek();applyTheme();const m=$('#m');m.className=V=='home'?'hm':'';m.innerHTML=({home,lib,money,study,todo:todoV,settings:settingsV}[V])();
+ rollWeek();applyTheme();const m=$('#m');m.className=V=='home'?'hm':(V=='lib'&&T.lib=='cur'?'lib-cur':(V=='lib'&&T.lib=='ana'?'lib-ana':''));m.innerHTML=({home,lib,money,study,todo:todoV,settings:settingsV}[V])();if(V=='lib'&&T.lib=='cur')bindQueueDrag();
  const u=k=>[...new Set(S.books.map(b=>b[k]).filter(Boolean))].map(x=>`<option value="${esc(x)}">`).join('');$('#dl').innerHTML=`<datalist id="dau">${u('au')}</datalist><datalist id="dge">${u('ge')}</datalist>`;drawerR();navR()}
 nativeInit();
 </script></body></html>
